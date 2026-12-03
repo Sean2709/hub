@@ -202,7 +202,6 @@ const kpiS = 'mt-0.5 truncate text-xs text-mute [&_b]:font-semibold [&_b]:text-i
         </details>
         <div id="og-panel" hidden></div>
         <div id="ob-panel" hidden></div>
-        <details id="oc-old" class="oc-old" hidden><summary>옛 서버 저장(Firestore) — 게임 서버로 옮기기 전 판</summary><div id="oc-panel"></div></details>
         <iframe id="sc-frame" title="SeanChat admin" allow="local-network-access; clipboard-write" hidden></iframe>
         <div id="kt-panel" hidden></div>
         <div id="ar-panel" hidden></div>
@@ -300,7 +299,6 @@ const kpiS = 'mt-0.5 truncate text-xs text-mute [&_b]:font-semibold [&_b]:text-i
 <script>
   import { mountKnowThat } from '../../lib/knowthat-ui';
   import { clearFirebaseToken } from '../../lib/knowthat-core';
-  import { mountOrunkaCloud } from '../../lib/orunka-cloud';
   import { mountOrunkaGameSaves } from '../../lib/orunka-game-saves';
   import { mountOrunkaBoardViews } from '../../lib/orunka-board-views';
   import { mountAgentRoom } from '../../lib/agentroom-view';
@@ -679,12 +677,8 @@ const kpiS = 'mt-0.5 truncate text-xs text-mute [&_b]:font-semibold [&_b]:text-i
   // 너그거알아는 로컬 백엔드 없이 브라우저 → Firestore(knowthat-app) 직접 편집 (lib/knowthat-ui.ts)
   const ktPanel = $('kt-panel');
   let kt: ReturnType<typeof mountKnowThat> | null = null;
-  // 오룬카 서버 저장(Firebase orunka-game) — 로컬 관리 도구 iframe 위에, 어느 기기에서나 (lib/orunka-cloud.ts)
-  const ocPanel = $('oc-panel');
-  let oc: ReturnType<typeof mountOrunkaCloud> | null = null;
-  // 게임 서버 저장(정본, D57 — 혼자 하기 없음) — game.seanson.com /admin/api/saves (lib/orunka-game-saves.ts)
+  // 게임 서버 저장(정본, D57 — 혼자 하기 없음) — 실서버 game.orunka.com /admin/api/saves (lib/orunka-game-saves.ts)
   const ogPanel = $('og-panel');
-  const ocOld = $('oc-old');
   let og: ReturnType<typeof mountOrunkaGameSaves> | null = null;
   // orunka.com 게시판 조회 묶음 통계(게시판 API v4 GET /api/admin/views) — 같은 Firebase 토큰 (lib/orunka-board-views.ts)
   const obPanel = $('ob-panel');
@@ -703,7 +697,7 @@ const kpiS = 'mt-0.5 truncate text-xs text-mute [&_b]:font-semibold [&_b]:text-i
     root.dataset.seg = s;
     $('ok-seg').querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.classList.toggle('on', b.dataset.s === s));
     const hub = root.classList.contains('full') && s === 'hub';
-    ogPanel.hidden = obPanel.hidden = ocOld.hidden = !hub;
+    ogPanel.hidden = obPanel.hidden = !hub;
     window.scrollTo(0, 0);
   }
   function setFull(on: boolean) {
@@ -753,7 +747,7 @@ const kpiS = 'mt-0.5 truncate text-xs text-mute [&_b]:font-semibold [&_b]:text-i
       });
     }
     ar?.setActive(isRoom);
-    ogPanel.hidden = obPanel.hidden = ocOld.hidden = !(isDb(app) && okSeg === 'hub');
+    ogPanel.hidden = obPanel.hidden = !(isDb(app) && okSeg === 'hub');
     if (isDb(app) && !ob) {
       ob = mountOrunkaBoardViews(obPanel, idToken);
       ob.load();
@@ -768,17 +762,6 @@ const kpiS = 'mt-0.5 truncate text-xs text-mute [&_b]:font-semibold [&_b]:text-i
         return '';
       });
       og.load();
-    }
-    if (isDb(app) && !oc) {
-      // 줄을 누르면 관리 도구(iframe)도 그 사용자로 — 펫·아이템·회복 단추 편집기(집 Mac에서 도구가 켜져 있을 때만)
-      oc = mountOrunkaCloud(ocPanel, idToken, (uid, jump) => {
-        if (frame.hidden || !frame.src) return jump ? '오룬카 관리 도구가 연결돼 있지 않아요(집 Mac 에서 켜져 있을 때만) — 위 JSON 편집기로 고치세요' : '';
-        const url = `${dbBase()}/admin?target=${encodeURIComponent('cloud:' + uid)}#save`;
-        if (frame.src !== url) frame.src = url;
-        if (jump) setOkSeg('tool');
-        return '';
-      });
-      oc.load();
     }
     $('sc-conn').hidden = isKt || isRoom || isLog;
     $('sc-open').hidden = isKt || isRoom || isLog;

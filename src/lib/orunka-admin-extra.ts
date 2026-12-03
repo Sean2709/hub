@@ -165,7 +165,19 @@ export async function susExtra(call: (path: string) => Promise<any>, base: strin
   SX = { who, myIps, at: Date.now(), key };
   return SX;
 }
-const SIG: Record<string, string> = { S1: '비정상 명령', S2: '너무 잦은 명령', S3: '경제 이상', S4: '너무 빠른 성장', S5: '자동 조작', S6: '몰아주기', S7: '모르는 클라 판', S8: '정지된 사람과 같은 IP' };
+// 신호 이름·뜻 = 1.3 판별 규칙(실서버 8072679a tools/server/ActJudge*.cs) · 관리 도구(7800) SIG_KO·SIG_HELP 와 같은 말
+const SIG: Record<string, string> = { S1: '비정상 명령', S2: '너무 잦은 명령', S3: '경제 이상', S4: '너무 빠른 성장', S5: '자동 조작', S6: '몰아주기', S7: '모르는 클라 판', S8: '정지된 사람과 같은 IP·기기' };
+const SIG_TIP: Record<string, string> = {
+  S1: '서버가 거절한 명령 — 접속마다 5건은 봐주고 그 뒤 2건에 1점(접속당 5점까지), 정상 앱이 안 보내는 명령은 30분 안 접속을 이어 셈, 60초에 20건이면 끊고 10점',
+  S2: '초당 30개 넘는 명령 5초 → 끊고 5점 · 짧은 접속 되풀이(10분에 접속 30번)도 5점',
+  S3: '레벨·라이·물건 등 상한 넘는 값 40점(바로 「새로」) · 1분 사이 설명 안 되는 라이·물건·페트 늘어남 15점',
+  S4: '60분 사냥 경험이 사람 상위 실측의 1.6배를 30분 넘게 넘음 15점',
+  S5: '사람 손 같지 않은 패턴(쉬지 않음·자동전투만·너무 고른 명령 간격·잦은 이동·새로 시작·신고·말 도배) — 약한 신호',
+  S6: '7일 사이 같은 상대에게 거래로 한쪽만 몰아줌 10점, 같은 IP 면 10점 더',
+  S7: '출시 목록에 없는 판 2점 · 앱이 보내지 않는 꼴의 판 이름(고친 클라·봇) 5점',
+  S8: '정지된 사람과 같은 IP 의 새 캐릭터(플레이 1시간 미만) 20점 · 같은 기기 번호면 0점 기록만(알림·막기 없음)',
+};
+const sigTip = (sig: Record<string, unknown> | undefined) => Object.keys(sig ?? {}).filter((s) => SIG_TIP[s]).sort().map((s) => `${s} ${SIG[s]}: ${SIG_TIP[s]}`).join('\n');
 const WHY: Record<string, string> = { abuse: '욕설·괴롭힘', spam: '도배', name: '이름', cheat: '부정', etc: '기타' };
 const ST: Record<string, string> = { new: '새로', watch: '지켜봄', ok: '문제없음', banned: '정지함', low: '점수만' };
 const KIND: Record<string, string> = { suspend: '정지', ban: '영구 정지', warn: '경고', mute: '말 막기' };
@@ -223,14 +235,15 @@ export function opsHtml(o: Ops, showTest: boolean, provOf: (uid: string) => stri
     const names = x.ppl.slice(0, 6).map((p: any) => esc(p.name) + (p.gone ? '(지움)' : '')).join(', ') + (x.ppl.length > 6 ? ` 외 ${x.ppl.length - 6}` : '');
     return li(x.h, `<span class="og-wrap" title="${esc(tip)}">IP <span class="mono">${esc(x.w.ip)}</span>${x.mine ? ' 내 쪽' : ''} · ${why}${x.w.last ? ` · ${when(x.w.last)}` : ''}${names ? `<br><span class="og-who">${names}</span>` : ''}</span>`);
   };
-  const susFoot = [S.xs.length ? '점수는 7일마다 반으로 줄고 30점 넘으면 「새로」. 신호 뜻은 관리 도구 의심 탭 「이 화면 읽는 법」' : '',
+  const susFoot = [S.xs.length ? '점수는 7일마다 반으로 줄고 30점 넘으면 「새로」. 신호 이름에 마우스를 올리면 1.3 기준, 자세한 건 관리 도구 의심 탭 「이 화면 읽는 법」' : '',
     I.xs.length ? 'IP 묶음은 참고용. 하루 한 IP 에 계정 4개 이상 또는 로그인 전 연결 30번 이상이면 뜸. 같은 집·학교·PC방 와이파이면 보통 괜찮음' : '',
     I.hid ? `숨긴 IP 묶음 ${I.hid}줄 = 사람이 모두 시험 신원·내 캐릭이거나 내 캐릭이 접속한 IP` : ''].filter(Boolean).join('<br>');
   const susCard = card('suspects', '판별 의심', S.xs.length,
     `IP 묶음 ${I.xs.length}${hot.length ? ` · 오늘 신고 몰림 <b>${hot.length}</b>` : ''}${hidNote(S.hid + I.hid + (hotK.length - hotK.filter((y: any) => y.h === 'user').length))}`,
     [...S.xs.map((x: any) => {
       const top = Object.entries(x.r.sig ?? {}).sort((a: any, b: any) => b[1] - a[1]).slice(0, 2).map(([s]) => `${s} ${SIG[s] ?? ''}`).join(', ');
-      return li(x.h, `<span title="${esc(x.r.top ? `${x.r.top.s} ${x.r.top.why}` : '')}"><b>${esc(x.r.name || x.r.u)}</b> · ${esc(ST[x.r.st] ?? x.r.st)} · 점수 ${Math.round(+x.r.score || 0)}${top ? ` · ${esc(top)}` : ''}${x.r.last ? ` · ${when(x.r.last)}` : ''}</span>`);
+      const tip = [x.r.top ? `근거: ${x.r.top.s} ${x.r.top.why}` : '', sigTip(x.r.sig)].filter(Boolean).join('\n');
+      return li(x.h, `<span title="${esc(tip)}"><b>${esc(x.r.name || x.r.u)}</b> · ${esc(ST[x.r.st] ?? x.r.st)} · 점수 ${Math.round(+x.r.score || 0)}${top ? ` · ${esc(top)}` : ''}${x.r.last ? ` · ${when(x.r.last)}` : ''}</span>`);
     }),
      ...[...I.xs].sort((a: any, b: any) => +(a.h !== 'user') - +(b.h !== 'user')).map(ipLine),
      ...hot.map((y: any) => li(y.h, `신고 몰림 <b>${esc(uName(y.x.u))}</b> · 오늘 서로 다른 ${esc(y.x.by)}명`))], susFoot);
@@ -249,5 +262,5 @@ export function opsHtml(o: Ops, showTest: boolean, provOf: (uid: string) => stri
     li(x.h, `${when(x.r.at)} · ${(x.r.chars ?? []).map((c: any) => `<b>${esc(c.name)}</b> Lv${esc(c.lv)}`).join(', ') || '캐릭 없음'}${x.r.purgeAt ? ` · ${when(x.r.purgeAt)} 지움` : ''}`)));
 
   return `<div class="og-cards">${repCard}${susCard}${sanCard}${trCard}</div>` +
-    `<p class="note og-ops-note">읽기만 — 제재·해제·의심 상태 바꾸기·되살리기는 아래 오룬카 관리 도구(집 Mac)에서 합니다.</p>`;
+    `<p class="note og-ops-note">읽기만 — 제재·해제·의심 상태 바꾸기·되살리기는 위 막대 「관리 도구」(집 Mac 7800)에서 합니다.</p>`;
 }

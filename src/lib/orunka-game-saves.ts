@@ -1,19 +1,32 @@
-// 오룬카 게임 서버 저장 관리 패널(wss://game.seanson.com 서버의 /admin/api/saves) — /admin/ 앱 관리 탭 '오룬카'에서 mount.
-// 혼자 하기를 없애며(Sean 10-05 "전부 서버로", OrunkaUnity D57) 저장의 정본 = 게임 서버. Firestore 저장은 첫 접속 때 서버가 한 번 옮겨 간다.
+// 오룬카 게임 서버 저장 관리 패널(실서버 game.orunka.com 의 /admin/api/saves) — /admin/ 앱 관리 탭 '오룬카'에서 mount.
+// 저장의 정본 = 게임 서버(혼자 하기 없음, OrunkaUnity D57). 옛 Firestore 저장 칸은 12-03 지움(안 씀).
 // 계약 = OrunkaUnity tools/server/Saves.cs
 //   GET /admin/api/saves → {rows:[{h, uid, email, provider, name, lv, playTime, money, mtime, online, lastJoin}]}
 //   GET /admin/api/saves/{h} → {h, uid, email, online, ver, json}   (들어와 있으면 지금 Game 판)
 //   PUT /admin/api/saves/{h} {json, ver} → 409 = 그새 바뀜 · 들어와 있으면 그 접속을 끊고 씀(다시 들어오면 고친 판)
 //   GET …/{h}/hist → {rows:[{id, kind, mtime, name, lv, playTime}]} · GET …/hist/{id} → {json}
-// 인증 = 관리자 Google → orunka-game Firebase ID 토큰(Bearer, email_verified) — orunka-cloud.ts 와 같은 교환·같은 캐시
+// 인증 = 관리자 Google → orunka-game Firebase ID 토큰(Bearer, email_verified, sessionStorage 캐시)
 // 목록 = 시험 계정 기본 숨김(보기만 — 세이브는 안 건드림) · 실사용자 요약 · 검색·정렬·계정별 묶기 · 운영 카드(읽기만) · 1분 자동 새로고침 (orunka-admin-extra.ts)
-import { checkSave } from './orunka-cloud';
+// 표·상세 모양 = orunka-cloud.css 의 .oc 규칙(파일 이름만 옛것)
 import { ago, esc, kindOf, lastOf, opsHtml, setTest, statHtml, susExtra, uMap, when, type Kind, type Ops } from './orunka-admin-extra';
 
 const API_KEY = 'AIzaSyC4gjiwEudf6GMBpm1u3vlGEmhk-lBijKs';
 const SS_FB = 'hub.admin.orunka.fbtoken';
-export const GAME_API = 'https://game.seanson.com/admin/api/saves';
+export const GAME_API = 'https://game.orunka.com/admin/api/saves';
 const AUTO_MS = 60e3;
+
+/** 고친 저장이 게임이 읽을 수 있는 꼴인지(최소 검사) → 문제 목록 */
+export function checkSave(s: any): string[] {
+  const e: string[] = [];
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return ['저장은 { … } 객체여야 합니다'];
+  if (typeof s.name !== 'string' || !s.name) e.push('name(이름) 문자열이 없습니다');
+  if (!Number.isInteger(s.lv) || s.lv < 1 || s.lv > 99) e.push('lv(레벨)는 1–99 정수');
+  if ('money' in s && (!Number.isInteger(s.money) || s.money < 0)) e.push('money(라이)는 0 이상 정수');
+  if ('pets' in s && !Array.isArray(s.pets)) e.push('pets 는 배열');
+  if ('inv' in s && !Array.isArray(s.inv)) e.push('inv 는 배열');
+  if (JSON.stringify(s).length >= 400000) e.push('저장이 400KB 를 넘습니다(너무 큼 — 잘못 붙여 넣었는지 확인)');
+  return e;
+}
 
 type Row = { h: string; uid?: string; email?: string; provider?: string; name?: string; lv?: number; playTime?: number; money?: number; mtime?: string; online?: boolean; lastJoin?: string };
 type Hist = { id: string; kind: string; mtime: string; name?: string; lv?: number; playTime?: number };
@@ -200,7 +213,7 @@ export function mountOrunkaGameSaves(el: HTMLElement, googleIdToken: () => strin
 
   // 틀은 한 번만 — 자동 새로고침이 검색 칸·편집기를 다시 그리지 않도록 영역(요약·카드·목록·상세)을 나눠 그린다
   el.innerHTML = `
-      <div class="kt-bar"><div class="sum"><b>사용자 · 게임 서버 저장</b> — <span class="mono">game.seanson.com</span>(Lightsail 서울) · 저장의 정본(혼자 하기 없음).
+      <div class="kt-bar"><div class="sum"><b>사용자 · 게임 서버 저장</b> — 실서버 <span class="mono">game.orunka.com</span>(Lightsail 서울) · 저장의 정본(혼자 하기 없음).
         줄을 누르면 편집기가 열립니다(어느 기기에서나). 들어와 있는 사람은 지금 게임 판을 보여 주고, 쓰면 그 접속을 끊은 뒤 씁니다. 고칠 때마다 고치기 전 판이 서버 백업에 남고, 날마다 첫 저장 전 판도 14일 남습니다.
         시험 계정은 기본으로 숨깁니다(보기에서만 — 세이브는 그대로).</div>
         <button type="button" class="og-reload">새로고침</button></div>
