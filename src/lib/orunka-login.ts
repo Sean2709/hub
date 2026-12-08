@@ -53,12 +53,12 @@ export function appleReturn(fragment: string, saved: AppleSaved | null):
   { ok: true; cb: string; state: string; kv: Record<string, string> } | { ok: false; msg: string; cb?: string; state?: string } {
   const f = new URLSearchParams(fragment.replace(/^#/, ''));
   if (!saved || !validCb(saved.cb) || !validState(saved.state))
-    return { ok: false, msg: 'Apple 로그인 전에 열었던 게임 정보가 없어요 — 게임에서 로그인을 다시 눌러 주세요.' };
-  if (f.get('state') !== saved.as) return { ok: false, msg: 'Apple 응답이 이상해요(state) — 다시 해 주세요.' };
+    return { ok: false, msg: 'Apple 로그인 전에 열었던 게임 정보가 없습니다. 게임에서 로그인을 다시 눌러 주십시오.' };
+  if (f.get('state') !== saved.as) return { ok: false, msg: 'Apple 응답이 올바르지 않습니다(state). 다시 해 주십시오.' };
   const err = f.get('error');
-  if (err) return { ok: false, msg: err === 'user_cancelled_authorize' ? 'Apple 로그인을 그만뒀어요.' : `Apple 로그인 실패: ${err}`, cb: saved.cb, state: saved.state };
+  if (err) return { ok: false, msg: err === 'user_cancelled_authorize' ? 'Apple 로그인을 취소했습니다.' : `Apple 로그인 실패: ${err}`, cb: saved.cb, state: saved.state };
   const idt = f.get('id_token');
-  if (!idt || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(idt)) return { ok: false, msg: 'Apple 이 토큰을 주지 않았어요 — 다시 해 주세요.', cb: saved.cb, state: saved.state };
+  if (!idt || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(idt)) return { ok: false, msg: 'Apple 이 토큰을 주지 않았습니다. 다시 해 주십시오.', cb: saved.cb, state: saved.state };
   return { ok: true, cb: saved.cb, state: saved.state, kv: { idt, prov: 'apple.com', nonce: saved.nonce, code: f.get('code') || '' } };
 }
 
@@ -85,11 +85,11 @@ export function googleReturn(fragment: string, saved: AppleSaved | null):
   { ok: true; cb: string; state: string; kv: Record<string, string> } | { ok: false; msg: string; cb?: string; state?: string } {
   const f = new URLSearchParams(fragment.replace(/^#/, ''));
   if (!saved || !validCb(saved.cb) || !validState(saved.state))
-    return { ok: false, msg: 'Google 로그인 전에 열었던 게임 정보가 없어요 — 게임에서 로그인을 다시 눌러 주세요.' };
-  if (f.get('state') !== saved.as) return { ok: false, msg: 'Google 응답이 이상해요(state) — 다시 해 주세요.' };
+    return { ok: false, msg: 'Google 로그인 전에 열었던 게임 정보가 없습니다. 게임에서 로그인을 다시 눌러 주십시오.' };
+  if (f.get('state') !== saved.as) return { ok: false, msg: 'Google 응답이 올바르지 않습니다(state). 다시 해 주십시오.' };
   const err = f.get('error');
-  if (err) return { ok: false, msg: err === 'access_denied' ? 'Google 로그인을 그만뒀어요.' : `Google 로그인 실패: ${err}`, cb: saved.cb, state: saved.state };
+  if (err) return { ok: false, msg: err === 'access_denied' ? 'Google 로그인을 취소했습니다.' : `Google 로그인 실패: ${err}`, cb: saved.cb, state: saved.state };
   const idt = f.get('id_token');
-  if (!idt || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(idt)) return { ok: false, msg: 'Google 이 토큰을 주지 않았어요 — 다시 해 주세요.', cb: saved.cb, state: saved.state };
+  if (!idt || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(idt)) return { ok: false, msg: 'Google 이 토큰을 주지 않았습니다. 다시 해 주십시오.', cb: saved.cb, state: saved.state };
   return { ok: true, cb: saved.cb, state: saved.state, kv: { idt, prov: 'google.com' } };
 }

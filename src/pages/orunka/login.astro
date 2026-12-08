@@ -13,7 +13,7 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
 <Base title="오룬카 — 로그인" description="오룬카 서버 저장 로그인" noindex>
   <article id="ol" data-client-id={GOOGLE_CLIENT}>
     <h1 id="ol-h">오룬카 — 로그인</h1>
-    <p id="ol-lead">로그인하면 게임 저장이 서버에도 올라가 <strong>맥·윈도우·아이폰</strong> 어디서든 같은 모험을 이어할 수 있어요.</p>
+    <p id="ol-lead">로그인하면 게임 저장이 서버에도 올라가 <strong>맥·윈도우·아이폰</strong> 어디서든 같은 모험을 이어 할 수 있습니다.</p>
     <div class="ol-btns">
       <button type="button" id="ol-apple" class="ol-apple" hidden>
         <svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.06 10.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM11.9 4.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.07 1.96-.49 2.57-1.21z"/></svg>
@@ -26,7 +26,7 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
       </button>
     </div>
     <p id="ol-msg" class="ol-msg"></p>
-    <p class="ol-note"><small>로그인 계정의 고유 번호(Google은 이메일도)는 로그인에만 쓰고, 게임 저장(캐릭터·펫·가방·놀이 시간)은 오룬카 게임 서버(AWS 서울)에 보관해요. Apple 로그인은 이름·이메일을 받지 않아요. 광고·판매·분석에는 쓰지 않으며, 게임 안 <b>설정 › 계정 › 계정 지우기</b>나 <a href="mailto:support@orunka.com">support@orunka.com</a>으로 언제든 지울 수 있어요. 자세한 건 <a href="/orunka/privacy/">개인정보처리방침</a>을 보세요.</small></p>
+    <p class="ol-note"><small>로그인 계정의 고유 번호(Google은 이메일도)는 로그인에만 쓰고, 게임 저장(캐릭터·펫·가방·놀이 시간)은 오룬카 게임 서버(AWS 서울)에 보관합니다. Apple 로그인은 이름·이메일을 받지 않습니다. 광고·판매·분석에는 쓰지 않으며, 게임 안 <b>설정 › 계정 › 계정 지우기</b>나 <a href="mailto:support@orunka.com">support@orunka.com</a>으로 언제든 지울 수 있습니다. 자세한 건 <a href="/orunka/privacy/">개인정보처리방침</a>을 보십시오.</small></p>
   </article>
   <script is:inline src="https://accounts.google.com/gsi/client" async defer></script>
 </Base>
@@ -53,11 +53,11 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
   const say = (t: string, err = false) => { msg.textContent = t; msg.className = 'ol-msg' + (err ? ' err' : ''); };
   let sent = false;
   const go = (cb: string, state: string, kv: Record<string, string>) => { if (sent) return; sent = true; location.replace(backUrl(cb, state, kv)); };
-  const doneMsg = (cb: string) => say(cb === 'orunka://auth' ? '로그인 됐어요 — 앱으로 돌아가요.' : '로그인 됐어요 — 게임으로 돌아가세요(이 창은 닫아도 돼요).');
+  const doneMsg = (cb: string) => say(cb === 'orunka://auth' ? '로그인했습니다. 앱으로 돌아갑니다.' : '로그인했습니다. 게임으로 돌아가십시오. 이 창은 닫아도 됩니다.');
   const deleting = (why?: string | null) => {
     if (why !== 'delete') return;
     $('ol-h').textContent = '오룬카 — 계정 지우기';
-    $('ol-lead').textContent = '계정과 게임 저장을 지우기 전에 Apple로 한 번 더 로그인해 주세요. 오룬카와 Apple 계정의 연결도 함께 끊어요.';
+    $('ol-lead').textContent = '계정과 게임 저장을 지우기 전에 Apple로 한 번 더 로그인해 주십시오. 오룬카와 Apple 계정의 연결도 함께 끊습니다.';
   };
 
   // ---- Apple(또는 iPhone 의 Google 리디렉트)에서 돌아옴(#…id_token=…&state=…) ------------------------
@@ -81,7 +81,7 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
     const qs = new URLSearchParams(location.search);
     const cb = qs.get('cb'), state = qs.get('state'), only = qs.get('only'), why = qs.get('why');
     if (!validCb(cb) || !validState(state)) {
-      say('게임에서 연 주소가 아니에요 — 오룬카 제목 화면의 "로그인"을 눌러 다시 열어 주세요.', true);
+      say('게임에서 연 주소가 아닙니다. 오룬카 제목 화면의 "로그인"을 눌러 다시 열어 주십시오.', true);
     } else {
       deleting(why);
       const apple = $('ol-apple') as HTMLButtonElement;
@@ -97,7 +97,7 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
       });
       if (only === 'apple') {
         $('ol-btn').hidden = true;
-        say('Apple로 로그인해 주세요.');
+        say('Apple로 로그인해 주십시오.');
       } else if (cb === 'orunka://auth') {
         // iPhone 앱 시트 — GIS 팝업 대신 Google 리디렉트(이 페이지로 돌아옴)
         $('ol-btn').hidden = true;
@@ -111,10 +111,10 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
           say('Google 로그인으로 가는 중…');
           location.assign(googleAuthUrl(root.dataset.clientId!, s.as, s.nonce));
         });
-        say('로그인하면 앱으로 돌아가요.');
+        say('로그인하면 앱으로 돌아갑니다.');
       } else {
         const onCredential = (r: { credential?: string }) => {
-          if (!r?.credential) { say('Google 로그인이 끝나지 않았어요 — 다시 눌러 주세요.', true); return; }
+          if (!r?.credential) { say('Google 로그인이 끝나지 않았습니다. 다시 눌러 주십시오.', true); return; }
           doneMsg(cb!);
           go(cb!, state!, { idt: r.credential, prov: 'google.com' });
         };
@@ -125,10 +125,10 @@ import { GOOGLE_CLIENT } from '../../lib/orunka-login';
             clearInterval(iv);
             g.initialize({ client_id: root.dataset.clientId, callback: onCredential, auto_select: false, cancel_on_tap_outside: false, itp_support: true, context: 'signin' });
             g.renderButton($('ol-btn'), { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', locale: 'ko', width: 240 });
-            say(cb === 'orunka://auth' ? '로그인하면 앱으로 돌아가요.' : '로그인하면 게임이 알아서 이어받아요.');
+            say(cb === 'orunka://auth' ? '로그인하면 앱으로 돌아갑니다.' : '로그인하면 게임이 이어받습니다.');
           } else if (++n > 100) {
             clearInterval(iv);
-            say('Google 로그인 스크립트를 불러오지 못했어요 — Apple로 로그인하거나 차단 확장 프로그램·네트워크를 확인해 주세요.', true);
+            say('Google 로그인 스크립트를 불러오지 못했습니다. Apple로 로그인하거나 차단 확장 프로그램·네트워크를 확인해 주십시오.', true);
           }
         }, 100);
       }
