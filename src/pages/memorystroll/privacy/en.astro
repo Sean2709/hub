@@ -1,0 +1,111 @@
+---
+// 기억산책 영문 처리방침(미국 App Store 등록 URL). index.astro(국문 정본)와 절 번호·뜻을 같게 유지한다.
+import MemoryStroll from '../../../layouts/MemoryStroll.astro';
+---
+<MemoryStroll lang="en" page="privacy" title="Memory Stroll Privacy Policy" description="Memory Stroll keeps your entries only on your phone. The developer receives no personal information through the app.">
+  <h1>Memory Stroll Privacy Policy</h1>
+  <p class="meta">Effective December 27, 2026<br />App: Memory Stroll / <span lang="ko">기억산책</span> (iOS and Android, app ID com.seanson.memorystroll)<br />Developer: Sean, independent developer</p>
+
+  <div class="box">
+    <p>Memory Stroll keeps your entries only on your phone. The developer does not receive any personal information through the app and cannot see your entries. There is no account, no advertising, and no analytics, and the app does not send your entries over the internet.</p>
+    <p>Two things work differently. If phone backup is on, your entries are included in that backup. If you use the voice input built into your keyboard, the company that makes the keyboard processes your voice. Details are below.</p>
+  </div>
+
+  <p>Sean ("the developer") publishes this policy under Article 30 of Korea's Personal Information Protection Act. Memory Stroll is designed so that the developer does not collect personal information, so several sections below say "None." The app is currently in Korean only, so button names are given in English with the Korean label in parentheses.</p>
+
+  <h2>1. Why personal information is processed</h2>
+  <p>None. The developer does not collect or process personal information through the app.</p>
+  <p>The only exception is email you choose to send. If you tap Contact (<span lang="ko">문의하기</span>), or report AI text and then tap Tell the developer (<span lang="ko">개발자에게 알리기</span>), your mail app opens, and nothing is sent unless you tap Send. A report email is filled in with the app version, where the text appeared, the reason you chose, and the AI text. You can read and change it before sending. We use your email address and message only to reply and to look into the report.</p>
+
+  <h2>2. What information is processed</h2>
+  <p>Information the developer receives: none. (Only if you send the email above: your email address, your name if it appears in the email, and the message.)</p>
+  <p>Stored only on your phone, and not received by the developer:</p>
+  <ul>
+    <li>Your answers to Today's Questions (meals, people, places, activities, mood, how your body feels)</li>
+    <li>Today's Story, typed or spoken and turned into text, including text you have started but not yet saved. Audio is not saved.</li>
+    <li>The answers you choose in Recall and whether they matched your entry, and the participation and recall rates shown in My Stroll</li>
+    <li>When you answered and in which time zone, and how long you took to answer or speak</li>
+    <li>Text written by the AI helper, including the weekly look back, and a mark showing that you reported AI text</li>
+    <li>Settings such as reminder time, text size, and whether the AI helper is on</li>
+  </ul>
+  <p>Answers about how your body feels and your mood may be considered health information, but they stay on your phone and are not sent to the developer.</p>
+
+  <h2>3. How long information is kept</h2>
+  <p>Personal information the developer holds through the app: none.</p>
+  <p>Entries stay on your phone until you delete them or delete the app. Email you send us is deleted without delay once we have replied or finished looking into it.</p>
+
+  <h2>4. Sharing with third parties</h2>
+  <p>None. The developer does not share or sell personal information to anyone.</p>
+
+  <h2>5. Service providers</h2>
+  <p>None for the app. The developer runs no server and no company processes your app entries on our behalf. Email you send us is received and stored in Gmail, provided by Google.</p>
+
+  <h2>6. International transfers</h2>
+  <p>None for the app. The developer does not send your app entries to another country. Email you send us may be stored on Google's Gmail servers outside your country. The phone backup and keyboard voice input described in section 7 are between you and those companies, and may be processed in other countries under their policies.</p>
+
+  <h2>7. What your phone's operating system handles</h2>
+  <h3>AI helper</h3>
+  <p>The AI helper uses generative AI that the operating system provides on your phone: the on-device language model of Apple Intelligence on iPhone, and Gemini Nano through Google AICore on Android. Organizing your story, comparing your recall answers, and writing the weekly look back all happen on your phone, and Memory Stroll does not send your story over the internet. Apple and Google manage model downloads and updates through the operating system, and their own privacy policies apply to that process. On phones where the AI helper is not available, or if you turn it off in Settings, the app uses fixed rules instead. Text written by AI is labeled. It can be wrong, so you can edit or remove it when you save a story, and reporting it hides it right away.</p>
+  <h3>Voice input (speech recognition)</h3>
+  <ul>
+    <li>iPhone: Memory Stroll is set to use on-device speech recognition only. Your voice is turned into text on the phone and is not sent to Apple's servers. If on-device recognition is not available, voice input is not available and you can type instead.</li>
+    <li>Android: The speak button appears only on Android 12 or later phones that have on-device speech recognition, and your voice is turned into text on the phone. On phones without it (for example Android 8 to 11), the speak button is not shown and you can type instead.</li>
+    <li>Keyboard dictation: If you use the voice input built into your keyboard instead of the speak button, the company that makes the keyboard (such as Apple, Google, or Samsung) processes your voice under its own policy. The developer does not receive your voice or the resulting text.</li>
+  </ul>
+  <h3>Phone backup</h3>
+  <p>If iCloud Backup or Google backup is on, your Memory Stroll entries are included in that backup. Apple or Google stores the backup in your account under its own policy. The developer cannot see it. If you do not want your entries backed up, you can manage backup in your phone's settings.</p>
+
+  <h2>8. Permissions</h2>
+  <table>
+    <thead><tr><th>Permission</th><th>Used for</th><th>Required?</th></tr></thead>
+    <tbody>
+      <tr><td>Microphone</td><td>Telling Today's Story by voice</td><td>No (optional). Asked the first time you tap the speak button.</td></tr>
+      <tr><td>Speech recognition (iPhone)</td><td>Turning your words into text</td><td>No (optional). Asked the first time you tap the speak button.</td></tr>
+      <tr><td>Notifications</td><td>One reminder a day at the time you choose, scheduled on your phone</td><td>No (optional)</td></tr>
+    </tbody>
+  </table>
+  <p>Without these permissions, only voice input and reminders are unavailable. Everything else works. The app does not use your location, contacts, or photos. You can turn permissions off at any time in your phone's settings.</p>
+
+  <h2>9. Deletion</h2>
+  <p>Delete all (<span lang="ko">모두 지우기</span>) in Settings removes the entries on your phone right away, and deleted entries cannot be recovered. Deleting the app also removes the entries on your phone. Entries in a phone backup remain until you delete that backup.</p>
+  <p>If you exported your entries to a file, you need to delete that file yourself. A temporary copy the app makes while exporting stays in the app's temporary folder until the operating system clears temporary files or you delete the app.</p>
+  <p>The developer keeps no personal information through the app. Email you send us is deleted from our mailbox once we have replied or finished looking into it.</p>
+
+  <h2>10. Your rights and how to use them</h2>
+  <p>All entries are on your phone, so you can manage them yourself in the app.</p>
+  <ul>
+    <li>View and edit: See your entries in the Journal and edit today's answers there. You can edit or remove text organized by the AI helper when you save a story.</li>
+    <li>Export and import: In Settings you can save your entries to a file (JSON) and bring them back later. The exported file is not encrypted, so please be careful when storing or sending it.</li>
+    <li>Delete: Delete all (<span lang="ko">모두 지우기</span>) in Settings</li>
+    <li>Turn off the AI helper: Settings → AI helper (<span lang="ko">AI 도우미</span>)</li>
+  </ul>
+  <p>The developer does not have your entries, so we cannot view, correct, delete, or restore them for you. If you ask to see or delete email you sent us, we will do so right away.</p>
+
+  <h2>11. Security</h2>
+  <p>With no server and no entries sent out, there are fewer ways for personal information to leak. The Android version does not request internet permission at all. Entries on your phone are protected by the operating system and your screen lock, so we recommend setting a passcode, fingerprint, or face unlock.</p>
+
+  <h2>12. Cookies and automatic collection</h2>
+  <p>None. The app does not use cookies, advertising identifiers, analytics, or crash reporting tools.</p>
+  <p>This web page also has no cookies or analytics. It is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. If you tap the phone or website button in the app's health information screen (<span lang="ko">기억 건강 정보</span>), your phone app or browser opens, and the policies of those organizations and companies apply there.</p>
+
+  <h2>13. Sensitive and pseudonymized information</h2>
+  <p>The developer does not process sensitive or pseudonymized information. Answers about how your body feels and your mood are stored only on your phone.</p>
+
+  <h2>14. Children</h2>
+  <p>Memory Stroll is made for adults and is not directed to children. The developer does not receive personal information through the app from anyone, including children under 14 in Korea or under 13 in the United States.</p>
+
+  <h2>15. Privacy contact</h2>
+  <p>Privacy officer: Sean, independent developer<br />Email: <a href="mailto:seanson2709@gmail.com">seanson2709@gmail.com</a></p>
+  <p>In Korea, you can also contact these agencies for advice or help with a privacy violation.</p>
+  <ul>
+    <li>Personal Information Infringement Report Center (KISA): 118, <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a></li>
+    <li>Personal Information Dispute Mediation Committee: 1833-6972, <a href="https://www.kopico.go.kr">www.kopico.go.kr</a></li>
+    <li>Supreme Prosecutors' Office: 1301, <a href="https://www.spo.go.kr">www.spo.go.kr</a></li>
+    <li>Korean National Police Agency: 182, <a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a></li>
+  </ul>
+
+  <h2>16. Changes to this policy</h2>
+  <p>If this policy changes, we will post the change on this page at least 7 days before it takes effect and update the text in the app's About this app (<span lang="ko">이 앱에 대해</span>) screen. For important changes, such as any feature that sends entries off the phone, we will give notice at least 30 days ahead and ask for your consent where needed. Earlier versions will be kept at the bottom of this page.</p>
+  <p>The Korean version of this policy is the original. If the two differ, the Korean version applies.</p>
+  <p class="meta">Effective December 27, 2026 (first version)</p>
+</MemoryStroll>
