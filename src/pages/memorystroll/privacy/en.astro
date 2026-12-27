@@ -1,17 +1,18 @@
 ---
-// 기억산책 영문 처리방침(미국 App Store 등록 URL). index.astro(국문 정본)와 절 번호·뜻을 같게 유지한다.
+// 영문 처리방침(미국 App Store 등록 URL). index.astro(국문 정본)와 절 번호·뜻을 같게 유지한다. 앱 이름은 data/memorystroll.ts 에서만 정한다.
 import MemoryStroll from '../../../layouts/MemoryStroll.astro';
+import { NAME } from '../../../data/memorystroll';
 ---
-<MemoryStroll lang="en" page="privacy" title="Memory Stroll Privacy Policy" description="Memory Stroll keeps your entries only on your phone. The developer receives no personal information through the app.">
-  <h1>Memory Stroll Privacy Policy</h1>
-  <p class="meta">Effective December 27, 2026<br />App: Memory Stroll / <span lang="ko">기억산책</span> (iOS and Android, app ID com.seanson.memorystroll)<br />Developer: Sean, independent developer</p>
+<MemoryStroll lang="en" page="privacy" title={`${NAME.en} Privacy Policy`} description={`${NAME.en} keeps your entries only on your phone. The developer receives no personal information through the app.`}>
+  <h1>{NAME.en} Privacy Policy</h1>
+  <p class="meta">Effective December 27, 2026<br />App: {NAME.en} / <span lang="ko">{NAME.ko}</span> (iOS and Android, app ID com.seanson.memorystroll)<br />Developer: Sean, independent developer</p>
 
   <div class="box">
-    <p>Memory Stroll keeps your entries only on your phone. The developer does not receive any personal information through the app and cannot see your entries. There is no account, no advertising, and no analytics, and the app does not send your entries over the internet.</p>
+    <p>{NAME.en} keeps your entries only on your phone. The developer does not receive any personal information through the app and cannot see your entries. There is no account, no advertising, and no analytics, and the app does not send your entries over the internet.</p>
     <p>Two things work differently. If phone backup is on, your entries are included in that backup. If you use the voice input built into your keyboard, the company that makes the keyboard processes your voice. Details are below.</p>
   </div>
 
-  <p>Sean ("the developer") publishes this policy under Article 30 of Korea's Personal Information Protection Act. Memory Stroll is designed so that the developer does not collect personal information, so several sections below say "None." The app is currently in Korean only, so button names are given in English with the Korean label in parentheses.</p>
+  <p>Sean ("the developer") publishes this policy under Article 30 of Korea's Personal Information Protection Act. {NAME.en} is designed so that the developer does not collect personal information, so several sections below say "None." The app is currently in Korean only, so button names are given in English with the Korean label in parentheses.</p>
 
   <h2>1. Why personal information is processed</h2>
   <p>None. The developer does not collect or process personal information through the app.</p>
@@ -27,6 +28,7 @@ import MemoryStroll from '../../../layouts/MemoryStroll.astro';
     <li>When you answered and in which time zone, and how long you took to answer or speak</li>
     <li>Text written by the AI helper, including the weekly look back, and a mark showing that you reported AI text</li>
     <li>Settings such as reminder time, text size, and whether the AI helper is on</li>
+    <li>The date and time the app asked for an age range (iPhone, only if it asked; see section 7). The age range itself is not stored.</li>
   </ul>
   <p>Answers about how your body feels and your mood may be considered health information, but they stay on your phone and are not sent to the developer.</p>
 
@@ -45,15 +47,18 @@ import MemoryStroll from '../../../layouts/MemoryStroll.astro';
 
   <h2>7. What your phone's operating system handles</h2>
   <h3>AI helper</h3>
-  <p>The AI helper uses generative AI that the operating system provides on your phone: the on-device language model of Apple Intelligence on iPhone, and Gemini Nano through Google AICore on Android. Organizing your story, comparing your recall answers, and writing the weekly look back all happen on your phone, and Memory Stroll does not send your story over the internet. Apple and Google manage model downloads and updates through the operating system, and their own privacy policies apply to that process. On phones where the AI helper is not available, or if you turn it off in Settings, the app uses fixed rules instead. Text written by AI is labeled. It can be wrong, so you can edit or remove it when you save a story, and reporting it hides it right away.</p>
+  <p>The AI helper uses generative AI that the operating system provides on your phone: the on-device language model of Apple Intelligence on iPhone, and Gemini Nano through Google AICore on Android. Organizing your story, comparing your recall answers, and writing the weekly look back all happen on your phone, and {NAME.en} does not send your story over the internet. Apple and Google manage model downloads and updates through the operating system, and their own privacy policies apply to that process. On phones where the AI helper is not available, or if you turn it off in Settings, the app uses fixed rules instead. Text written by AI is labeled. It can be wrong, so you can edit or remove it when you save a story, and reporting it hides it right away.</p>
   <h3>Voice input (speech recognition)</h3>
   <ul>
-    <li>iPhone: Memory Stroll is set to use on-device speech recognition only. Your voice is turned into text on the phone and is not sent to Apple's servers. If on-device recognition is not available, voice input is not available and you can type instead.</li>
+    <li>iPhone: {NAME.en} is set to use on-device speech recognition only. Your voice is turned into text on the phone and is not sent to Apple's servers. If on-device recognition is not available, voice input is not available and you can type instead.</li>
     <li>Android: The speak button appears only on Android 12 or later phones that have on-device speech recognition, and your voice is turned into text on the phone. On phones without it (for example Android 8 to 11), the speak button is not shown and you can type instead.</li>
     <li>Keyboard dictation: If you use the voice input built into your keyboard instead of the speak button, the company that makes the keyboard (such as Apple, Google, or Samsung) processes your voice under its own policy. The developer does not receive your voice or the resulting text.</li>
   </ul>
   <h3>Phone backup</h3>
-  <p>If iCloud Backup or Google backup is on, your Memory Stroll entries are included in that backup. Apple or Google stores the backup in your account under its own policy. The developer cannot see it. If you do not want your entries backed up, you can manage backup in your phone's settings.</p>
+  <p>If iCloud Backup or Google backup is on, your {NAME.en} entries are included in that backup. Apple or Google stores the backup in your account under its own policy. The developer cannot see it. If you do not want your entries backed up, you can manage backup in your phone's settings.</p>
+
+  <h3>Age range (iPhone)</h3>
+  <p>{NAME.en} asks iOS for an age range only when iOS says that the law requires apps to do so for your region and account. Apple may then show a message asking whether you want to share your age range with the app. Even if you choose to share it, {NAME.en} discards the age range without reading it, and does not store it or send it to the developer. It keeps only the date and time it asked, on your phone, and may ask again after a year. The app works the same whatever you choose. Apple's own policy applies to how Apple handles age range information.</p>
 
   <h2>8. Permissions</h2>
   <table>
@@ -86,13 +91,13 @@ import MemoryStroll from '../../../layouts/MemoryStroll.astro';
 
   <h2>12. Cookies and automatic collection</h2>
   <p>None. The app does not use cookies, advertising identifiers, analytics, or crash reporting tools.</p>
-  <p>This web page also has no cookies or analytics. It is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. If you tap the phone or website button in the app's health information screen (<span lang="ko">기억 건강 정보</span>), your phone app or browser opens, and the policies of those organizations and companies apply there.</p>
+  <p>This web page also has no cookies or analytics. It is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. If your phone's region is set to South Korea, the app's health information screen (<span lang="ko">기억 건강 정보</span>) shows phone and website buttons. If you tap one, your phone app or browser opens, and the policies of those organizations and companies apply there.</p>
 
   <h2>13. Sensitive and pseudonymized information</h2>
   <p>The developer does not process sensitive or pseudonymized information. Answers about how your body feels and your mood are stored only on your phone.</p>
 
   <h2>14. Children</h2>
-  <p>Memory Stroll is made for adults and is not directed to children. The developer does not receive personal information through the app from anyone, including children under 14 in Korea or under 13 in the United States.</p>
+  <p>{NAME.en} is made for adults and is not directed to children. The developer does not receive personal information through the app from anyone, including children under 14 in Korea or under 13 in the United States.</p>
 
   <h2>15. Privacy contact</h2>
   <p>Privacy officer: Sean, independent developer<br />Email: <a href="mailto:seanson2709@gmail.com">seanson2709@gmail.com</a></p>

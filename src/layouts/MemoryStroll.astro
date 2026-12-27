@@ -2,6 +2,8 @@
 // 기억산책(Memory Stroll) iPhone 앱의 지원·처리방침 페이지 전용 틀. App Store 등록 주소라 이 네 쪽은 지우지 않는다:
 // /memorystroll/ · /memorystroll/en/ · /memorystroll/privacy/ · /memorystroll/privacy/en/
 // Base.astro 를 쓰지 않는 까닭: 접속 비콘이 있어 처리방침의 「분석 도구 없음」과 어긋난다. 여기에는 스크립트·쿠키·분석을 넣지 않는다.
+import { NAME } from '../data/memorystroll';
+
 interface Props {
   lang: 'ko' | 'en';
   page: 'support' | 'privacy';
@@ -13,8 +15,8 @@ const { lang, page, title, description } = Astro.props;
 const path = { support: { ko: '/memorystroll/', en: '/memorystroll/en/' }, privacy: { ko: '/memorystroll/privacy/', en: '/memorystroll/privacy/en/' } };
 const abs = (p: string) => new URL(p, Astro.site).href;
 const t = lang === 'ko'
-  ? { name: '기억산책', support: '도움말', privacy: '개인정보 처리방침', other: 'English', nav: '페이지 이동' }
-  : { name: 'Memory Stroll', support: 'Support', privacy: 'Privacy Policy', other: '한국어', nav: 'Pages' };
+  ? { name: NAME.ko, support: '도움말', privacy: '개인정보 처리방침', other: 'English', nav: '페이지 이동' }
+  : { name: NAME.en, support: 'Support', privacy: 'Privacy Policy', other: '한국어', nav: 'Pages' };
 const otherLang = lang === 'ko' ? 'en' : 'ko';
 ---
 <!doctype html>
